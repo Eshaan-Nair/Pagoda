@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eshaan — Portfolio</title>
+  <meta name="description" content="Eshaan — portfolio. About, education, skills, experience, projects and contact, told floor by floor inside a 3D pagoda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=18" />
+  <script>
+    try {
+      var t = localStorage.getItem('eshaan-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'day'; }
+  </script>
+</head>
+<body class="pre">
+  <!-- Loader: "hello" in six languages while the scene builds -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="hello-wrap">
+      <p class="hello" id="hello"><span id="helloWord">Namaste</span></p>
+      <svg class="brush" id="brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 60 9, 120 8, 180 11 S 270 15, 296 9" /></svg>
+    </div>
+    <div class="ld-foot" hidden aria-hidden="true">
+      <span id="ldText">Preparing the tower</span>
+      <span class="ld-bar"><i id="ldBar"></i></span>
+      <span id="ldPct">000</span>
+    </div>
+  </div>
+  <script>
+    // Runs immediately (before the 3D code loads) so the greeting starts at once.
+    (function () {
+      // greetings written in English letters: Hindi, English, Chinese, Spanish, French, Japanese
+      var words = ['Namaste', 'Hello', 'Ni hao', 'Hola', 'Bonjour', 'Konnichiwa'];
+      var el = document.getElementById('helloWord'), wrap = document.getElementById('hello'), i = 0;
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var step = still ? 260 : 430;
+      window.__hello = new Promise(function (done) {
+        // keep greeting until the tower is ready; the site may start after one full round
+        var loader = document.getElementById('loader');
+        (function next() {
+          i++;
+          if (i === words.length) done();
+          if (loader.classList.contains('done')) return;
+          wrap.classList.add('out');
+          setTimeout(function () {
+            el.textContent = words[i % words.length];
+            wrap.classList.remove('out');
+            var b = document.getElementById('brush'); b.classList.remove('draw'); void b.getBoundingClientRect(); b.classList.add('draw');
+            setTimeout(next, step);
+          }, 140);
+        })();
+      });
+      setTimeout(function () { wrap.classList.add('in'); document.getElementById('brush').classList.add('draw'); }, 30);
+    })();
+  </script>
+
+  <canvas id="scene" aria-label="A 3D pagoda on a misty lake. Each floor holds a chapter of the portfolio." role="img"></canvas>
+
+  <!-- Inspection guides drawn over the building -->
+  <svg id="guides" aria-hidden="true">
+    <g id="gWrap">
+      <path id="gBrackets" />
+      <g id="gAnchors"></g>
+      <path id="gDim" />
+      <path id="gLeader" />
+      <circle id="gHit" r="3" />
+      <rect id="gChip" rx="10" />
+      <text id="gDimText"></text>
+      <text id="gTitle"></text>
+      <text id="gSub"></text>
+    </g>
+  </svg>
+
+  <div id="veil" aria-hidden="true"></div>
+  <div class="rules" aria-hidden="true">
+    <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+  </div>
+
+  <header class="top">
+    <a class="wordmark" href="#" data-go="start" data-cursor="link" aria-label="Eshaan — back to the start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor"/><path d="M12 1.5v21M1.5 12h21M6 6h12v12H6z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+      <span class="wm-name">Eshaan</span>
+      <span class="wm-sub">Portfolio<br/>2026</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-go="0" data-cursor="link"><span>About</span></a>
+      <a href="#experience" data-go="3" data-cursor="link"><span>Experience</span></a>
+      <a href="#projects" data-go="4" data-cursor="link"><span>Projects</span></a>
+      <a href="assets/Eshaan-Resume.pdf" download data-cursor="link" class="dl"><span>Résumé</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7M3 6l3 3 3-3M2.5 10.5h7" fill="none" stroke="currentColor"/></svg></a>
+      <button class="mode" id="modeToggle" type="button" data-cursor="link" aria-pressed="false" aria-label="Switch to night">
+        <span class="mode-ico" aria-hidden="true"></span><span class="mode-txt">Night</span>
+      </button>
+      <a href="#contact" data-go="5" class="pill" data-cursor="link"><span>Contact</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor"/></svg></a>
+    </nav>
+  </header>
+
+  <!-- Landing copy (right column) -->
+  <main class="copy" id="copy">
+    <article class="stage active">
+      <div class="hero-card">
+        <span class="seal" aria-hidden="true">E</span>
+        <p class="kicker rv"><span class="status"><i></i>Open to opportunities</span></p>
+        <h1 class="headline" data-scan>
+          <span class="ln"><span>Hello, I'm</span></span>
+          <span class="ln"><span><em class="c">Eshaan.</em></span></span>
+        </h1>
+        <!-- EDIT: your role, location, a two-line intro and three numbers -->
+        <p class="role rv">Your role title <span>·</span> City, Country</p>
+        <p class="intro rv">One sentence on what you do best.<br/>One sentence on the kind of work you want next.</p>
+        <ul class="stats rv">
+          <li><b>X+</b><span>Years of experience</span></li>
+          <li><b>X+</b><span>Projects shipped</span></li>
+          <li><b>X</b><span>Something you're proud of</span></li>
+        </ul>
+        <div class="ctas rv">
+          <button class="btn" type="button" data-go="0" data-cursor="link"><span>Take the tour</span><svg viewBox="0 0 18 9" aria-hidden="true"><path d="M0 4.5h16M12.5 1l3.5 3.5L12.5 8" fill="none" stroke="currentColor"/></svg></button>
+          <a class="btn ghost" href="assets/Eshaan-Resume.pdf" download data-cursor="link"><span>Résumé</span><svg viewBox="0 0 12 12" aria-hidden="true" class="dlico"><path d="M6 2v7M3 6l3 3 3-3M2.5 10.5h7" fill="none" stroke="currentColor"/></svg></a>
+        </div>
+        <nav class="findex rv" aria-label="Floors of the tower">
+          <p class="fi-head">Inside the tower</p>
+          <ol id="floorIndex">
+            <li><button type="button" data-go="0" data-peek="0" data-cursor="link"><b>00</b><span class="t">About</span></button></li>
+            <li><button type="button" data-go="1" data-peek="1" data-cursor="link"><b>01</b><span class="t">Education</span></button></li>
+            <li><button type="button" data-go="2" data-peek="2" data-cursor="link"><b>02</b><span class="t">Skills</span></button></li>
+            <li><button type="button" data-go="3" data-peek="3" data-cursor="link"><b>03</b><span class="t">Experience</span></button></li>
+            <li><button type="button" data-go="4" data-peek="4" data-cursor="link"><b>04</b><span class="t">Projects</span></button></li>
+            <li><button type="button" data-go="5" data-peek="5" data-cursor="link"><b>05</b><span class="t">Contact</span></button></li>
+          </ol>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- Floor pages: the camera flies into a floor and its page irises open from the window.
+       EDIT the content of each floor inside its .fp-content block. -->
+  <section class="floor-page" id="floorPage" aria-hidden="true">
+    <div class="fp-cover"></div>
+    <div class="fp-panel"></div>
+    <div class="fp-inner">
+      <span class="fp-numeral" id="fpNumeral" aria-hidden="true">一</span>
+      <p class="fp-kicker"><b id="fpNum">00</b><span class="kline"></span><span id="fpName">Ground floor</span></p>
+      <h2 class="fp-title" id="fpTitle">About</h2>
+
+      <div class="fp-scroll" id="fpScroll">
+      <!-- 00 ABOUT -->
+      <div class="fp-content" data-floor="0">
+        <p class="fp-lede" data-hot="about-me">A short introduction: who you are, what you do and what you care about. Two or three sentences a recruiter can read in ten seconds.</p>
+        <ul class="facts">
+          <li><span>Based in</span><b>City, Country</b></li>
+          <li><span>Focus</span><b>Your main area of work</b></li>
+          <li><span>Languages</span><b>Hindi · English · …</b></li>
+          <li data-hot="interests"><span>Off the clock</span><b>Music, reading, …</b></li>
+        </ul>
+      </div>
+      <!-- 01 EDUCATION -->
+      <div class="fp-content" data-floor="1">
+        <p class="fp-lede">Where you studied and what you took from it.</p>
+        <ul class="cards">
+          <li data-hot="edu-1"><span class="yr">20XX — 20XX</span><b>Degree, Major</b><em>University name · a highlight (GPA, thesis, award)</em></li>
+          <li data-hot="edu-2"><span class="yr">20XX — 20XX</span><b>School / certification</b><em>Institution · what you focused on</em></li>
+        </ul>
+      </div>
+      <!-- 02 SKILLS: grouped, with a level from 1 to 5 -->
+      <div class="fp-content" data-floor="2">
+        <p class="fp-lede">The tools and strengths you bring to a team.</p>
+        <div class="skill-group" data-hot="skills-tools">
+          <h3>Languages &amp; tools</h3>
+          <ul class="skills">
+            <li style="--lv:5"><span>Skill one</span><i></i></li>
+            <li style="--lv:4"><span>Skill two</span><i></i></li>
+            <li style="--lv:4"><span>Skill three</span><i></i></li>
+            <li style="--lv:3"><span>Skill four</span><i></i></li>
+          </ul>
+        </div>
+        <div class="skill-group" data-hot="skills-strengths">
+          <h3>Strengths</h3>
+          <ul class="chips"><li>Strength one</li><li>Strength two</li><li>Strength three</li><li>Strength four</li></ul>
+        </div>
+      </div>
+      <!-- 03 EXPERIENCE: timeline -->
+      <div class="fp-content" data-floor="3">
+        <p class="fp-lede">Roles you've held and the impact you had in each.</p>
+        <ol class="timeline">
+          <li data-hot="exp-1"><span class="yr">20XX — Present</span><b>Role title</b><em>Company</em><p>One line on the impact you made, ideally with a number.</p></li>
+          <li data-hot="exp-2"><span class="yr">20XX — 20XX</span><b>Role title</b><em>Company</em><p>One line on the impact you made, ideally with a number.</p></li>
+          <li><span class="yr">20XX</span><b>Internship / first role</b><em>Company</em><p>What you learned there.</p></li>
+        </ol>
+      </div>
+      <!-- 04 PROJECTS: image cards (add a picture with style="--img:url(assets/project-1.jpg)") -->
+      <div class="fp-content" data-floor="4">
+        <p class="fp-lede">A few projects you're proud of.</p>
+        <ul class="projects">
+          <li data-hot="proj-0"><a href="#" data-cursor="link"><span class="thumb t0"></span><span class="pt"><b>Project name</b><em>What it is · your role · the result</em></span><i>View →</i></a></li>
+          <li data-hot="proj-1"><a href="#" data-cursor="link"><span class="thumb t1"></span><span class="pt"><b>Project name</b><em>What it is · your role · the result</em></span><i>View →</i></a></li>
+          <li data-hot="proj-2"><a href="#" data-cursor="link"><span class="thumb t2"></span><span class="pt"><b>Project name</b><em>What it is · your role · the result</em></span><i>View →</i></a></li>
+        </ul>
+      </div>
+      <!-- 05 VISION & CONTACT -->
+      <div class="fp-content" data-floor="5">
+        <p class="fp-lede" data-hot="vision">Where you're heading next: the problems you want to work on and the team you'd like to join.</p>
+        <div class="contact-row" data-hot="contact">
+          <button type="button" class="copy-mail" data-mail="you@example.com" data-cursor="link"><span class="cm-addr">you@example.com</span><span class="cm-act">Copy</span></button>
+          <a class="btn" href="mailto:you@example.com" data-cursor="link"><span>Email me</span></a>
+        </div>
+        <ul class="facts contact">
+          <li><span>LinkedIn</span><a href="#" data-cursor="link">linkedin.com/in/your-handle</a></li>
+          <li><span>GitHub</span><a href="#" data-cursor="link">github.com/your-handle</a></li>
+          <li><span>Résumé</span><a href="assets/Eshaan-Resume.pdf" download data-cursor="link">Download PDF</a></li>
+        </ul>
+      </div>
+      </div>
+      <p class="fp-more" id="fpMore" aria-hidden="true">More below <svg viewBox="0 0 12 12"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" fill="none" stroke="currentColor"/></svg></p>
+      <div class="fp-nav">
+        <button type="button" id="fpPrev" data-cursor="link"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" fill="none" stroke="currentColor"/></svg><span>Outside</span></button>
+        <button type="button" id="fpNext" data-cursor="link"><span>Next floor</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" fill="none" stroke="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inside the tower: a way home and a hint that scrolling moves between floors -->
+  <button type="button" class="home-btn" id="homeBtn" data-go="start" data-cursor="link"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2M5.5 2.5L2 6l3.5 3.5" fill="none" stroke="currentColor"/></svg><span>Back to home</span></button>
+  <div class="floor-hint" id="floorHint" aria-hidden="true"><span class="mouse"><i></i></span><span>Scroll to move between floors</span></div>
+
+  <!-- Floor rail (shown while inside the tower) -->
+  <nav class="rail" id="rail" aria-label="Floors">
+    <button type="button" data-go="5" data-cursor="link"><span>Vision &amp; Contact</span><b>05</b></button>
+    <button type="button" data-go="4" data-cursor="link"><span>Projects</span><b>04</b></button>
+    <button type="button" data-go="3" data-cursor="link"><span>Experience</span><b>03</b></button>
+    <button type="button" data-go="2" data-cursor="link"><span>Skills</span><b>02</b></button>
+    <button type="button" data-go="1" data-cursor="link"><span>Education</span><b>01</b></button>
+    <button type="button" data-go="0" data-cursor="link"><span>About</span><b>00</b></button>
+    <button type="button" data-go="start" data-cursor="link" class="home"><span>Start</span><b>◇</b></button>
+  </nav>
+
+  <!-- Top of the tower -->
+  <section class="summit" id="summit" aria-hidden="true">
+    <span class="seal seal-lg" aria-hidden="true">E</span>
+    <p class="kicker"><b>Summit</b><span class="kline"></span>You've seen every floor</p>
+    <h2 class="summit-title">Thanks for<br/><em>climbing.</em></h2>
+    <p class="lede">That's the whole story so far. If something here caught your eye, I'd love to hear from you.</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-go="start" data-cursor="link"><svg viewBox="0 0 12 12" aria-hidden="true" class="up"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" fill="none" stroke="currentColor"/></svg><span>Back to the start</span></button>
+      <a class="btn ghost" href="mailto:you@example.com" data-cursor="link"><span>Say hello</span></a>
+    </div>
+  </section>
+
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scroll to enter</span><i></i></div>
+
+  <div id="cursor" aria-hidden="true"><i class="c-ring"></i><i class="c-dot"></i><span class="c-label"></span></div>
+  <p class="sr-only" aria-live="polite" id="srStage"></p>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="js/pagoda.js?v=18"></script>
+  <script src="js/rooms.js?v=18"></script>
+  <script src="js/main.js?v=18"></script>
+</body>
+</html>
